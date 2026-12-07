@@ -6,11 +6,7 @@ It preserves file size and byte offsets while replacing detected privacy tokens,
 
 ## Preview
 
-Click the preview image to open the demonstration video:
-
-[![pyHouCleaner preview](preview.png)](https://github.com/re1mon/HOS_HOUDINI_PRIVACY_CLEANER/raw/refs/heads/main/Pyhoucleaner%20Hos%20Re1mon%20Gerardojustel_red.mp4)
-
-[▶ Open the preview video directly](https://github.com/re1mon/HOS_HOUDINI_PRIVACY_CLEANER/raw/refs/heads/main/Pyhoucleaner%20Hos%20Re1mon%20Gerardojustel_red.mp4)
+![pyHouCleaner preview](preview.png)
 
 ## Use
 
