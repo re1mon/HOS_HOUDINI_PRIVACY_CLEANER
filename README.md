@@ -4,6 +4,15 @@
 
 It preserves file size and byte offsets while replacing detected privacy tokens, writes cleaned copies to `Output`, and creates a per-file privacy report. The original files remain untouched by default.
 
+## Preview
+
+<video controls muted loop width="720">
+  <source src="./Pyhoucleaner Hos Re1mon Gerardojustel_red.mp4" type="video/mp4">
+  Your browser does not support embedded video. [Download the preview](./Pyhoucleaner%20Hos%20Re1mon%20Gerardojustel_red.mp4).
+</video>
+
+[Open or download the preview video](./Pyhoucleaner%20Hos%20Re1mon%20Gerardojustel_red.mp4)
+
 ## Use
 
 1. Put `.hip`, `.hiplc`, `.hda`, or `.hdalc` files in `Input`.
