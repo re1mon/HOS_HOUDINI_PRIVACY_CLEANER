@@ -11,3 +11,6 @@ Input/*
 
 # Local backup files created by in-place cleanup
 *.before-cleanup.bak
+
+# Generated release bundles are uploaded to GitHub Releases, not committed
+*.zip
