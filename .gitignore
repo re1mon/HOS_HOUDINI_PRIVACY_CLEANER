@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated cleaner output and reports
+Output/*
+!Output/.gitkeep
+Input/*
+!Input/.gitkeep
+
+# Local backup files created by in-place cleanup
+*.before-cleanup.bak

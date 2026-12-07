@@ -1,0 +1,124 @@
+HOUDINI PRIVACY CLEANER
+=======================
+
+WHAT THIS TOOL DOES
+
+This utility creates a privacy-cleaned copy of Houdini scene and asset files.
+It can remove personal usernames, computer names, author metadata, save-time
+metadata, software-installation paths, project paths, media paths, cache paths,
+and other absolute local paths embedded in the file.
+
+By default, it keeps functional paths because Houdini may need them to cook the
+scene. If REMOVE_PATHS=true, those paths are blanked and the scene may need
+media, caches, PDG inputs, or external tools relinked afterward.
+
+Branding, node names, operator names, help text, and scene content are kept by
+default. The cleaner writes a separate copy unless IN_PLACE=true is enabled.
+
+
+WHY THIS IS IMPORTANT
+
+Houdini files can contain more than visible nodes and parameters. They may also
+store usernames, computer names, Windows drive paths, project locations,
+software-installation locations, timestamps, PDG inputs, cache locations, and
+references to private media. Sharing the original file can therefore reveal
+information about your computer, directory layout, projects, or workflow.
+
+Cleaning a file before sharing reduces that exposure while keeping a backup of
+the original available. Always review the match report and open the cleaned
+copy in Houdini, because removing functional paths can affect the scene.
+
+FOLDER STRUCTURE
+
+  houdini_privacy_cleaner.bat   Drag-and-drop launcher
+  houdini_privacy_config.txt    Preferences
+  GUIDE.txt                     This guide
+  Scripts\                      Python cleaner
+  Input\                        Put Houdini files here
+  Output\                       Cleaned files are written here
+
+
+QUICK USE
+
+1. Put .hip, .hiplc, .hda, or .hdalc files in the Input folder.
+2. Open `houdini_privacy_config.txt` in a text editor and edit the settings you
+   want to change. This TXT file is the configuration; normally you do not
+   need to edit the BAT file.
+3. Double-click houdini_privacy_cleaner.bat.
+4. Find the cleaned copies in Output.
+
+You can also drag a Houdini file or folder directly onto the BAT file.
+When a folder is processed, RECURSIVE=true scans its subfolders too.
+Cleaned subfolders are mirrored inside Output to avoid name collisions.
+
+Each cleaned file also gets a matching `.privacy-report.txt` containing the
+redaction counts, before/after SHA-256 hashes, examples of detected categories,
+and a verification scan of the cleaned result.
+When MANIFEST=true, the Output folder also receives `privacy_manifest.tsv`
+with source paths and original/cleaned SHA-256 hashes for the whole run.
+
+
+IMPORTANT SETTINGS
+
+REMOVE_PATHS=false
+  Keeps functional scene paths. This is the safer default.
+
+REMOVE_PATHS=true
+  Removes absolute paths to projects, media, caches, software, and tools.
+  PDG, file nodes, textures, caches, and external tools may need relinking.
+
+IN_PLACE=false
+  Writes new cleaned files into Output and leaves the originals untouched.
+
+IN_PLACE=true
+  Replaces source files after creating a .before-cleanup.bak backup.
+
+DRY_RUN=true
+  Reports matches without writing any files.
+
+PROFILE=safe
+  Removes metadata such as usernames, machine names, and save timestamps.
+
+PROFILE=portable
+  Also removes absolute project, media, cache, and software paths. References
+  may need to be relinked in Houdini.
+
+PROFILE=maximum
+  Portable mode plus email addresses, URLs, UUID/GUID values, and common
+  license/serial-like values. This may remove useful documentation or branding.
+
+CONFIRM_PATHS=true
+  Shows detected paths and asks for confirmation before removing them. If you
+  answer yes, path removal is enabled for that file.
+
+NORMALIZE_TIMES=true
+  Sets the cleaned file's access and modified timestamps to 2000-01-01 UTC.
+  This affects filesystem timestamps, not timestamps stored in every Houdini
+  node or embedded external file.
+
+MANIFEST=true
+  Writes a tab-separated SHA-256 manifest for all processed files to Output.
+
+USER= and MACHINE=
+  Leave these blank to use the current Windows username and computer name.
+  You can enter additional values if the file was created on another machine.
+
+PATH_ROOT=...
+  Adds an exact custom token or path to remove. Repeat PATH_ROOT for multiple
+  values.
+
+
+REQUIREMENT
+
+Python must be available as "python" in Command Prompt. If not, set PYTHON=
+in the config to the full path of python.exe.
+
+
+LIMITATION
+
+This is a conservative byte-preserving cleaner, not a Houdini parser. Keep
+the original file and verify every cleaned file in Houdini. Branding, node
+names, operator names, and help text are preserved unless they contain an
+explicitly configured privacy token. No tool can guarantee that an arbitrary
+binary Houdini file contains no private information; review the report before
+sharing.

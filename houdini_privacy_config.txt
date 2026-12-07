@@ -1,0 +1,34 @@
+# Houdini Privacy Cleaner preferences
+# Edit this file; do not edit the BAT file.
+
+PYTHON=python
+USER=
+MACHINE=
+
+# false keeps functional scene paths; true blanks detected absolute paths.
+REMOVE_PATHS=false
+
+# false writes cleaned copies into Output; true replaces sources after making backups.
+IN_PLACE=false
+
+# true reports matches without writing files.
+DRY_RUN=false
+
+# true scans subfolders when a folder is processed.
+RECURSIVE=true
+
+# safe = metadata only, portable = metadata plus absolute paths,
+# maximum = portable plus emails, URLs, UUIDs, and license-like values.
+PROFILE=safe
+
+# true previews paths and asks for confirmation before removing them.
+CONFIRM_PATHS=false
+
+# true normalizes output access/modified times to 2000-01-01 UTC.
+NORMALIZE_TIMES=false
+
+# true writes a folder-level SHA-256 manifest into Output.
+MANIFEST=true
+
+# Optional exact path roots/tokens to remove. Repeat the key if needed.
+# PATH_ROOT=D:/Private/Project
