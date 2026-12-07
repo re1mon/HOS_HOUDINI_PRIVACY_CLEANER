@@ -6,6 +6,13 @@ All notable changes to HOS Houdini Privacy Cleaner are documented here.
 
 - Future changes will be listed here.
 
+## [1.0.1] - 2026-12-07
+
+### Changed
+
+- Added the MIT license to the repository and end-user distribution.
+- Added the license reference to the README.
+
 ## [1.0.0] - 2026-12-07
 
 Initial public end-user release.
