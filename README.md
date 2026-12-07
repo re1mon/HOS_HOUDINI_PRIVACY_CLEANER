@@ -36,3 +36,7 @@ The original project documentation is available on [Notion](https://volcano-jar-
 
 Path removal can break external references. Keep the original file and review every report.
 
+## License
+
+HOS Houdini Privacy Cleaner is released under the [MIT License](LICENSE).
+
