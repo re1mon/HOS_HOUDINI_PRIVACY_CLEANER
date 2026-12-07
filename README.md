@@ -36,13 +36,3 @@ The original project documentation is available on [Notion](https://volcano-jar-
 
 Path removal can break external references. Keep the original file and review every report.
 
-## Repository layout
-
-```text
-houdini_privacy_cleaner.bat    Drag-and-drop launcher
-houdini_privacy_config.txt     User-editable configuration
-GUIDE.txt                      Detailed usage and limitations
-Scripts/                       Cleaner and banner
-Input/                         Files to process
-Output/                        Generated files and reports
-```
